@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AutaM.MainPage"
+             Padding="10"
+             BackgroundColor="#E8F5E9">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15">
+
+           
+            <Image x:Name="CarImage"
+                   HeightRequest="150"
+                   Source="https://i.ibb.co/4Ry2xmnB/szary.png"
+                   Aspect="AspectFit" />
+
+           
+            <Label Text="Konfigurator wyposażenia"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   FontSize="25"
+                   BackgroundColor="#1B5E20"
+                   Padding="5" />
+
+           
+            <Label Text="Wybierz kolor lakieru"
+                   FontSize="18"
+                   TextColor="#5D9B5D"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Padding="5" />
+
+            <Picker x:Name="ColorPicker"
+                    SelectedIndexChanged="OnColorChanged"
+                    FontSize="Large"
+                    HorizontalOptions="Center">
+                <Picker.Items>
+                    <x:String>Szary</x:String>
+                    <x:String>Czerwony</x:String>
+                    <x:String>Zielony</x:String>
+                    <x:String>Zolty</x:String>
+                    <x:String>Granatowy</x:String>
+                </Picker.Items>
+            </Picker>
+            <BoxView HeightRequest="1" Color="Black" />
+
+           
+            <Label Text="Felgi"
+                   FontSize="18"
+                   TextColor="#5D9B5D"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Padding="5" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" BackgroundColor="#9AEB9A" Padding="10" Spacing="20">
+                <RadioButton Content="Stalowe" IsChecked="True" CheckedChanged="OnFelgiChanged" />
+                <RadioButton Content="Aluminiowe" CheckedChanged="OnFelgiChanged" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="Black" />
+
+            <Label Text="Wybierz dodatkowe wyposażenie"
+                   FontSize="18"
+                   TextColor="#5D9B5D"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Padding="5" />
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout>
+                    <CheckBox ClassId="Czujniki parkowania" CheckedChanged="OnDodatkiChanged" />
+                    <Label Text="Czujniki parkowania" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <CheckBox ClassId="Climatronic" CheckedChanged="OnDodatkiChanged" />
+                    <Label Text="Climatronic" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <CheckBox ClassId="Nawigacja" CheckedChanged="OnDodatkiChanged" />
+                    <Label Text="Nawigacja" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="Black" />
+            <Label x:Name="WycenaBox"
+                   FontSize="18"
+                   TextColor="#1B5E20"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Padding="10"
+                   BackgroundColor="#C8E6C9"
+                   Text="Wycena pojawi się tutaj"
+                   LineBreakMode="WordWrap" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
